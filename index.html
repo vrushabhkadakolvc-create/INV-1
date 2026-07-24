@@ -45,7 +45,7 @@
             overflow: hidden;
             border: 2.5px solid var(--fk-yellow);
             transform-style: preserve-3d;
-            padding-bottom: 5px;
+            padding-bottom: 20px;
         }
 
         /* Header Section */
@@ -53,9 +53,41 @@
             background: linear-gradient(180deg, #700224 0%, var(--fk-magenta) 100%);
             color: white;
             text-align: center;
-            padding: 22px 15px 16px;
+            padding: 18px 15px 16px;
             position: relative;
             box-shadow: inset 0 -5px 10px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* CLEAN TEXT BRANDING */
+        .fk-minutes-brand {
+            text-align: center;
+            line-height: 1;
+            margin-bottom: 4px;
+            user-select: none;
+        }
+
+        .fk-minutes-brand .brand-fk {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            font-style: italic;
+            letter-spacing: -0.5px;
+            display: block;
+        }
+
+        .fk-minutes-brand .brand-minutes {
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--fk-yellow);
+            text-transform: uppercase;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.35);
+            display: inline-block;
         }
 
         /* HIGH-IMPACT INVITATION BANNER */
@@ -84,7 +116,7 @@
             display: flex;
             justify-content: center;
             gap: 14px;
-            margin: 14px 0 2px;
+            margin: 4px 0 2px;
         }
 
         .icon-3d {
@@ -143,14 +175,23 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-bottom: 2px;
+            margin-bottom: 4px;
         }
 
-        .venue-name {
+        .venue-link {
             font-size: 15px;
             font-weight: 900;
-            color: var(--text-dark);
-            margin-bottom: 4px;
+            color: var(--fk-magenta);
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 6px;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .venue-link:hover {
+            color: var(--fk-dark-magenta);
+            text-decoration: underline;
+            transform: scale(1.02);
         }
 
         .venue-date {
@@ -166,158 +207,25 @@
             margin-top: 3px;
         }
 
-        /* 3D ANIMATED SPEED DELIVERY TRACK SECTION */
-        .delivery-animation-section {
-            padding: 8px 20px 12px;
-        }
-
-        .section-title {
-            font-size: 12px;
-            color: var(--fk-magenta);
-            margin-bottom: 10px;
-            text-align: center;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .speed-pipeline {
-            background: #111827;
-            border-radius: 14px;
-            padding: 12px 12px 16px;
-            position: relative;
-            color: white;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-            border: 1.5px solid var(--fk-yellow);
-        }
-
-        /* Road track */
-        .road {
-            height: 8px;
-            background: #374151;
-            border-radius: 6px;
-            margin: 22px 10px 10px;
-            position: relative;
-        }
-
-        .road-line {
-            position: absolute;
-            top: 50%;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: repeating-linear-gradient(90deg, #ffe500, #ffe500 10px, transparent 10px, transparent 20px);
-            transform: translateY(-50%);
-            animation: moveRoad 0.8s linear infinite;
-        }
-
-        @keyframes moveRoad {
-            0% { background-position: 0 0; }
-            100% { background-position: -20px 0; }
-        }
-
-        /* Rider Container with Glowing Speed-Trail Smoke */
-        .rider-3d-wrapper {
-            position: absolute;
-            top: -24px;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            animation: rideProgress 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        }
-
-        .speed-trail {
-            width: 25px;
-            height: 4px;
-            background: linear-gradient(90deg, transparent, rgba(255, 229, 0, 0.8), #ffe500);
-            border-radius: 2px;
-            margin-right: 2px;
-            box-shadow: 0 0 8px #ffe500;
-            animation: pulseTrail 0.4s ease-in-out infinite alternate;
-        }
-
-        .scooter-icon {
-            font-size: 24px;
-            transform: scaleX(-1);
-            display: inline-block;
-        }
-
-        @keyframes pulseTrail {
-            0% { opacity: 0.4; width: 15px; }
-            100% { opacity: 1; width: 30px; }
-        }
-
-        @keyframes rideProgress {
-            0% { left: 5%; }
-            35% { left: 22%; }
-            45% { left: 22%; }
-            90% { left: 80%; }
-            100% { left: 80%; }
-        }
-
-        /* Waypoints Grid */
-        .waypoints {
-            display: flex;
-            justify-content: space-between;
-            position: relative;
-            z-index: 5;
-            margin-top: -50px;
-        }
-
-        .waypoint {
-            text-align: center;
-            width: 31%;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(5px);
-            padding: 8px 5px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-        }
-
-        .waypoint-icon {
-            font-size: 20px;
-            margin-bottom: 2px;
-        }
-
-        .badge-time {
-            background: var(--fk-yellow);
-            color: var(--fk-dark-magenta);
-            font-size: 9.5px;
-            font-weight: 900;
-            padding: 2px 6px;
-            border-radius: 12px;
-            display: inline-block;
-            margin-bottom: 3px;
-        }
-
-        .waypoint-title {
-            font-size: 10.5px;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 1px;
-        }
-
-        .waypoint-desc {
-            font-size: 9px;
-            color: #9ca3af;
-            line-height: 1.2;
-        }
-
         @media (max-width: 500px) {
             .invitation-banner { font-size: 11px; padding: 8px 12px; }
-            .waypoints { flex-direction: column; gap: 8px; margin-top: 10px; }
-            .waypoint { width: 100%; }
-            .road { display: none; }
-            .rider-3d-wrapper { display: none; }
+            .fk-minutes-brand .brand-fk { font-size: 18px; }
+            .fk-minutes-brand .brand-minutes { font-size: 28px; }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- Header with Highlighted Invitation -->
+    <!-- Header Section -->
     <header class="header">
         
+        <!-- FLIPKART MINUTES TEXT -->
+        <div class="fk-minutes-brand">
+            <span class="brand-fk">Flipkart</span>
+            <span class="brand-minutes">MINUTES</span>
+        </div>
+
         <!-- GLOWING INVITATION HIGHLIGHT BANNER -->
         <div class="invitation-banner">
             ✨ YOU ARE INVITED TO PRE BBD WORKSHOP 26 ✨
@@ -342,58 +250,13 @@
 
     <!-- Venue Card -->
     <div class="venue-card">
-        <div class="venue-label">📍 Location & Event Schedule</div>
-        <div class="venue-name">Royal Orchid Resort & Convention Centre - Yelahanka</div>
+        <div class="venue-label">📍 Location</div>
+        <a class="venue-link" href="https://maps.app.goo.gl/GaW4WixUv7V4WQM97?g_st=ic" target="_blank" rel="noopener noreferrer">
+            Royal Orchid Resort & Convention Centre - Yelahanka 🔗
+        </a>
         <div class="venue-date">🗓️ 29th, 30th & 31st July 2026</div>
         <div class="venue-time">⏰ 9:30 AM to 6:00 PM (All 3 Days)</div>
     </div>
-
-    <!-- 3D ANIMATED SPEED DELIVERY TRACK -->
-    <section class="delivery-animation-section">
-        <div class="section-title">⚡ The 10-Minute Hyper-Speed Delivery Cycle</div>
-        
-        <div class="speed-pipeline">
-            
-            <!-- Road & Moving Rider -->
-            <div class="road">
-                <div class="road-line"></div>
-                <div class="rider-3d-wrapper">
-                    <div class="speed-trail"></div>
-                    <span class="scooter-icon">🛵</span>
-                </div>
-            </div>
-
-            <!-- 3D Waypoint Cards -->
-            <div class="waypoints">
-                
-                <!-- Stage 1: Dark Store Picking -->
-                <div class="waypoint">
-                    <div class="waypoint-icon">🏭📦</div>
-                    <div><span class="badge-time">⏱️ 3 MINS</span></div>
-                    <div class="waypoint-title">Pick & Pack</div>
-                    <div class="waypoint-desc">Packed with zero delay.</div>
-                </div>
-
-                <!-- Stage 2: Express Rider Transit -->
-                <div class="waypoint">
-                    <div class="waypoint-icon">⚡🛵</div>
-                    <div><span class="badge-time">🚀 TRANSIT</span></div>
-                    <div class="waypoint-title">Dispatch</div>
-                    <div class="waypoint-desc">Maximum rider efficiency.</div>
-                </div>
-
-                <!-- Stage 3: Customer Doorstep Delivery -->
-                <div class="waypoint">
-                    <div class="waypoint-icon">🏠🎁</div>
-                    <div><span class="badge-time">🎯 10 MINS</span></div>
-                    <div class="waypoint-title">Delivery</div>
-                    <div class="waypoint-desc">Delivered to customer home!</div>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
 </div>
 
 </body>
